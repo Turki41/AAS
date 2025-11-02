@@ -2,6 +2,7 @@ import User from "../models/user.model.js"
 import bcrypt from 'bcryptjs'
 import { generateVerificationCode } from "../utils/generateVerificationCode.js"
 import { generateTokenAndSetCookie } from "../utils/generateTokenAndSetCookie.js"
+import { sendVerificationEmail } from "../mail/emails.js"
 
 export const login = async (req, res) => {
 
@@ -35,6 +36,8 @@ export const signup = async (req, res) => {
         })
 
         generateTokenAndSetCookie(res, newUser._id)
+
+        await sendVerificationEmail(newUser.email, verificationToken)
 
         return res.status(201).json({ message: 'User created successfully', user: newUser })
     } catch (error) {
