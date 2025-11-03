@@ -2,7 +2,7 @@ import { VERIFICATION_EMAIL_TEMPLATE } from "./emailTemplates.js"
 import { mailClient, mailSender } from "./mail.config.js"
 
 export const sendVerificationEmail = async (email, verificationToken) => {
-    const recipients = [{email}]
+    const recipients = [{ email }]
 
     try {
         const response = await mailClient.send({
@@ -17,5 +17,29 @@ export const sendVerificationEmail = async (email, verificationToken) => {
     } catch (error) {
         console.log('Error sending verification email:', error)
         throw new Error('Failed to send verification email');
+    }
+}
+
+export const sendVerifiedEmail = async (name, email) => {
+    const recipients = [{ email }]
+
+    try {
+        const response = await mailClient.send({
+            from: mailSender,
+            to: recipients,
+            template_uuid: "0634dd4e-6b3a-48bf-b3d0-4779c36cffcc",
+            template_variables: {
+                "name": name,
+                "company_info_name": email,
+                "company_info_address": "Test_Company_info_address",
+                "company_info_city": "Test_Company_info_city",
+                "company_info_zip_code": "Test_Company_info_zip_code",
+                "company_info_country": "Test_Company_info_country"
+            }
+        })
+        console.log('Verified email sent successfully:', response)
+    } catch (error) {
+        console.log('Error sending verified email:', error)
+        throw new Error('Failed to send verified email');
     }
 }
