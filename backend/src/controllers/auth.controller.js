@@ -3,7 +3,23 @@ import bcrypt from 'bcryptjs'
 import crypto from 'crypto'
 import { generateVerificationCode } from "../utils/generateVerificationCode.js"
 import { generateTokenAndSetCookie } from "../utils/generateTokenAndSetCookie.js"
-import { sendPasswordResetEmail, sendVerificationEmail, sendVerifiedEmail } from "../mail/emails.js"
+import { sendPasswordResetEmail, sendResetSuccessEmail, sendVerificationEmail, sendVerifiedEmail } from "../mail/emails.js"
+
+export const checkAuth = async (req, res) => {
+    try {
+        const user = await User.findById(req.user._id).select('-password')
+
+        if(!user) {
+            console.log('User not found in checkAuth:', req.user._id)
+            return res.status(404).json({ error: 'User not found' })
+        }
+
+        return res.status(200).json({ message: 'User is authenticated', user })
+    } catch (error) {
+        console.log('Error in checkAuth controller:', error)
+        return res.status(500).json({ message: 'Internal server error', error: error.message })
+    }
+}
 
 export const login = async (req, res) => {
     try {
@@ -162,5 +178,37 @@ export const forgotPassword = async (req, res) => {
     } catch (error) {
         console.log('Error in forgotPassword controller:', error)
         return res.status(500).json({ message: 'Internal server error', error: error.message })
+    }
+}
+
+export const resetPassword = async (req, res) => {
+    try {
+        const { token } = req.params
+        const { newPassword } = req.body
+
+        const user = await User.findOne({
+            resetPasswordToken: token,
+            resetPasswordExpires: { $gt: Date.now()}
+        })
+
+        if(!user) {
+            console.log('Invalid or expired password reset token:', token)
+            return res.status(400).json({ error: 'Invalid or expired password reset token' })
+        }
+
+        const hashedPassword = await bcrypt.hash(newPassword, 10)
+
+        user.password = hashedPassword
+        user.resetPasswordToken = undefined
+        user.resetPasswordExpires = undefined
+
+        await user.save()
+
+        await sendResetSuccessEmail(user.email)
+
+        return res.status(200).json({ message: 'Password reset successfully' })
+    } catch (error) {
+        console.log('Error in resetPassword controller:', error)
+        return res.status(500).json({ message: 'Internal server error', error: error.message }) 
     }
 }

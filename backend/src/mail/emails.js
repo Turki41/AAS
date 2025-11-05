@@ -1,4 +1,4 @@
-import { PASSWORD_RESET_REQUEST_TEMPLATE, VERIFICATION_EMAIL_TEMPLATE } from "./emailTemplates.js"
+import { PASSWORD_RESET_REQUEST_TEMPLATE, PASSWORD_RESET_SUCCESS_TEMPLATE, VERIFICATION_EMAIL_TEMPLATE } from "./emailTemplates.js"
 import { mailClient, mailSender } from "./mail.config.js"
 
 export const sendVerificationEmail = async (email, verificationToken) => {
@@ -59,5 +59,23 @@ export const sendPasswordResetEmail = async (email, resetURL) => {
     } catch (error) {
         console.log('Error sending password reset email:', error)
         throw new Error('Failed to send password reset email'); 
+    }
+}
+
+export const sendResetSuccessEmail = async (email) => {
+    const recipients = [{ email }]
+
+    try {
+        const response = await mailClient.send({
+            from: mailSender,
+            to: recipients,
+            subject: "Password Reset Successful",
+            html: PASSWORD_RESET_SUCCESS_TEMPLATE,
+            category: "Password Reset Success",
+        })
+        console.log('Password reset success email sent successfully:', response)
+    } catch (error) {
+        console.log('Error sending password reset success email:', error)
+        throw new Error('Failed to send password reset success email'); 
     }
 }
