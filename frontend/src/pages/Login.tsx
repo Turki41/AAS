@@ -1,8 +1,48 @@
-import React from 'react'
+import { useState } from "react"
+import { motion } from 'framer-motion'
+import { Loader2, Lock, Mail } from "lucide-react"
+import Input from "../components/Input"
+import { Link } from "react-router-dom"
 
 const Login = () => {
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [isLoading, setIsLoaing] = useState(false)
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault()
+  }
+
   return (
-    <div>Login</div>
+    <motion.div
+      initial={{ y: 20, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5 }}
+      className='max-w-md w-full bg-gray-800/30 bg-opacity-50 backdrop-filter backdrop-blur-xl rounded-2xl shadow-xl overflow-hidden'
+    >
+      <div className='p-8'>
+        <h2 className='text-3xl font-bold mb-6 text-center bg-gradient-to-t from-green-400 to-emerald-500 text-transparent bg-clip-text'>
+          Welcome Back
+        </h2>
+
+        <form onSubmit={handleLogin}>
+          <Input icon={Mail} type='text' placeholder='Email Address' value={email} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)} />
+          <Input icon={Lock} type='text' placeholder='Password' value={password} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)} />
+
+          <Link className="text-sm text-green-400 hover:underline" to={'/forgot-password'}>Forgot Password?</Link>
+          <button disabled={isLoading} type='submit' className='mt-5 w-full py-3 px-4 bg-gradient-to-t from-green-500 to-emerald-600 text-white font-bold rounded-lg shadow-lg hover:from-green-600 hover:to-emerald-700 outline-none focus:ring-2 focus:ring-green-500 transition duration-200'>
+          {isLoading? <Loader2 className="mx-auto animate-spin"/> : 'Login'}
+          </button>
+        </form>
+      </div>
+
+      <div className='px-8 py-4 bg-gray-900 bg-opacity-40 flex justify-center'>
+        <p className='text-sm text-gray-400'>
+          Don't have an account?{' '}
+          <Link className='underline text-blue-500' to={'/signup'}>Signup</Link>
+        </p>
+      </div>
+    </motion.div>
   )
 }
 

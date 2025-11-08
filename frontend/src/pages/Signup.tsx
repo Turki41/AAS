@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Lock, Mail, User } from 'lucide-react'
+import { Loader2, Lock, Mail, User } from 'lucide-react'
 import { useState } from 'react'
 import Input from '../components/Input'
 import { Link } from 'react-router-dom'
@@ -10,6 +10,7 @@ const Signup = () => {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [isLoading, setIsLoaing] = useState(false)
 
   const handleSignup = (e: React.FormEvent) => {
     e.preventDefault()
@@ -33,9 +34,9 @@ const Signup = () => {
           <Input icon={Lock} type='text' placeholder='Password' value={password} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)} />
 
           <PasswordStrengthMeter password={password} />
-          <motion.button type='submit' className='mt-5 w-full py-3 px-4 bg-gradient-to-t from-green-500 to-emerald-600 text-white font-bold rounded-lg shadow-lg hover:from-green-600 hover:to-emerald-700 outline-none focus:ring-2 focus:ring-green-500 transition duration-200'>
-            Sign up
-          </motion.button>
+          <button disabled={isLoading} type='submit' className='mt-5 w-full py-3 px-4 bg-gradient-to-t from-green-500 to-emerald-600 text-white font-bold rounded-lg shadow-lg hover:from-green-600 hover:to-emerald-700 outline-none focus:ring-2 focus:ring-green-500 transition duration-200'>
+          {isLoading? <Loader2 className="mx-auto animate-spin"/> : 'Signup'}
+          </button>
         </form>
       </div>
 
