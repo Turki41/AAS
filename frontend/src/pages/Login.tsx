@@ -30,7 +30,7 @@ const Login = () => {
           <Input icon={Lock} type='text' placeholder='Password' value={password} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)} />
 
           <Link className="text-sm text-green-400 hover:underline" to={'/forgot-password'}>Forgot Password?</Link>
-          <button disabled={isLoading} type='submit' className='mt-5 w-full py-3 px-4 bg-gradient-to-t from-green-500 to-emerald-600 text-white font-bold rounded-lg shadow-lg hover:from-green-600 hover:to-emerald-700 outline-none focus:ring-2 focus:ring-green-500 transition duration-200'>
+          <button disabled={isLoading} type='submit' className='mt-5 w-full py-3 px-4 bg-gradient-to-t from-green-500 to-emerald-600 text-white font-bold rounded-lg shadow-lg hover:from-green-600 hover:to-emerald-700 outline-none focus:ring-2 focus:ring-green-500 transition duration-200 disabled:opacity-50'>
           {isLoading? <Loader2 className="mx-auto animate-spin"/> : 'Login'}
           </button>
         </form>
