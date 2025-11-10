@@ -3,6 +3,7 @@ import FloatingShape from "./components/FloatingShape";
 import Signup from "./pages/Signup";
 import Login from "./pages/Login";
 import EmailVerification from "./pages/EmailVerification";
+import { Toaster } from "react-hot-toast";
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
         <Route path="/login" element={<Login/>}/>
         <Route path="/verify-email" element={<EmailVerification/>}/>
       </Routes>
+      <Toaster/>
     </div>
   )
 }

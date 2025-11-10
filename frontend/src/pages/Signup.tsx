@@ -2,18 +2,47 @@ import { motion } from 'framer-motion'
 import { Loader2, Lock, Mail, User } from 'lucide-react'
 import { useState } from 'react'
 import Input from '../components/Input'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import PasswordStrengthMeter from '../components/PasswordStrengthMeter'
+import { useAppDispatch, useAppSelector } from '../store/hooks'
+import toast from 'react-hot-toast'
+import { signup } from '../features/auth/authSlice'
 
 const Signup = () => {
+
+  const { isLoading } = useAppSelector(state => state.auth)
+  const dispatch = useAppDispatch()
 
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [isLoading, setIsLoaing] = useState(false)
 
-  const handleSignup = (e: React.FormEvent) => {
+  const navigate = useNavigate()
+
+  const validateForm = () => {
+    if (!name.trim() || !email.trim() || !password.trim()) {
+      toast.error('Please fill all feilds')
+      return false
+    }else if(password.length < 6){
+      toast.error("Password must be at least 6 characters")
+      return false
+    }
+    return true
+  }
+
+  const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (!validateForm()) return
+
+    const data = {
+      username: name,
+      email,
+      password
+    }
+
+    await dispatch(signup(data))
+    toast.success("singed up")
+    navigate('/verify-email')
   }
 
   return (
@@ -35,7 +64,7 @@ const Signup = () => {
 
           <PasswordStrengthMeter password={password} />
           <button disabled={isLoading} type='submit' className='mt-5 w-full py-3 px-4 bg-gradient-to-t from-green-500 to-emerald-600 text-white font-bold rounded-lg shadow-lg hover:from-green-600 hover:to-emerald-700 outline-none focus:ring-2 focus:ring-green-500 transition duration-200 disabled:opacity-50'>
-          {isLoading? <Loader2 className="mx-auto animate-spin"/> : 'Signup'}
+            {isLoading ? <Loader2 className="mx-auto animate-spin" /> : 'Signup'}
           </button>
         </form>
       </div>
