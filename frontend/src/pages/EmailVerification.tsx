@@ -2,10 +2,15 @@ import { useEffect, useRef, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { motion } from "framer-motion"
 import { Loader2 } from "lucide-react"
+import { useAppDispatch, useAppSelector } from "../store/hooks"
+import { verifyEmail } from "../features/auth/authSlice"
+import toast from "react-hot-toast"
 
 const EmailVerification = () => {
+    const {isLoading, user} = useAppSelector(state => state.auth)
+    const dispatch = useAppDispatch()
+
     const [code, setCode] = useState(['', '', '', '', '', '',])
-    const [isLoading, setIsLoaing] = useState(false)
     const inputRef = useRef<(HTMLInputElement | null)[]>([])
     const formRef = useRef<HTMLFormElement>(null)
     const navigate = useNavigate()
@@ -40,10 +45,18 @@ const EmailVerification = () => {
         }
     }
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
         const verificationCode = code.join('')
-        alert(`Verification code submitted: ${verificationCode}`)
+
+        try {
+            await dispatch(verifyEmail(verificationCode)).unwrap()
+            navigate('/')
+            toast.success('Email verified')
+        } catch (error) {
+            toast.error('invalid or expired code')
+            return 
+        }
     }
 
     useEffect(() => {
@@ -79,9 +92,10 @@ const EmailVerification = () => {
                 </div>
 
                 <button disabled={isLoading || code.some((digit) => !digit)} type='submit' className='mt-5 w-full py-3 px-4 bg-gradient-to-t from-green-500 to-emerald-600 text-white font-bold rounded-lg shadow-lg hover:from-green-600 hover:to-emerald-700 outline-none focus:ring-2 focus:ring-green-500 transition duration-200 disabled:opacity-50'>
-                    {isLoading ? <Loader2 className="mx-auto animate-spin" /> : 'Signup'}
+                    {isLoading ? <Loader2 className="mx-auto animate-spin" /> : 'Verify'}
                 </button>
             </form>
+            <button onClick={() => console.log(user)}>user</button>
         </motion.div>
     )
 }

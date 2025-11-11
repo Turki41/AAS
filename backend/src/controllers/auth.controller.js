@@ -85,9 +85,14 @@ export const signup = async (req, res) => {
 
         generateTokenAndSetCookie(res, newUser._id)
 
-        await sendVerificationEmail(newUser.email, verificationToken)
+        /* await sendVerificationEmail(newUser.email, verificationToken) */
 
-        return res.status(201).json({ message: 'User created successfully', user: newUser })
+        const safe = {
+            usernmae: newUser.username,
+            email: newUser.email,
+            isVerified: newUser.isVerified
+        }
+        return res.status(201).json({ message: 'User created successfully', user: safe })
     } catch (error) {
         console.log('Error in signup controller:', error)
         return res.status(500).json({ message: 'Internal server error', error: error.message })

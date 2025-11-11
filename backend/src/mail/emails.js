@@ -30,7 +30,7 @@ export const sendVerifiedEmail = async (name, email) => {
             template_uuid: "0634dd4e-6b3a-48bf-b3d0-4779c36cffcc",
             template_variables: {
                 "name": name,
-                "company_info_name": email,
+                "company_info_name": 'email',
                 "company_info_address": "Test_Company_info_address",
                 "company_info_city": "Test_Company_info_city",
                 "company_info_zip_code": "Test_Company_info_zip_code",

@@ -15,7 +15,7 @@ export const mailSender = {
 };
 /* const recipients = [
   {
-    email: "gad12332145667@gmail.com",
+    email: "",
   }
 ]; */
 /* 
